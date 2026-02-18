@@ -100,45 +100,7 @@ const app = {
         }
         // Default Data with Dutch Translations
         const defaultRecipes = [
-            {
-                id: '1',
-                title: 'Creamy Pesto Pasta',
-                title_nl: 'Romige Pesto Pasta',
-                image: '',
-                prepTime: '20 min',
-                servings: 2,
-                tags: ['Vegetarian', 'Quick'],
-                ingredients: [
-                    { item: 'Pasta (Penne)', amount: 200, unit: 'g' },
-                    { item: 'Basil Pesto', amount: 3, unit: 'tbsp' },
-                    { item: 'Heavy Cream', amount: 50, unit: 'ml' },
-                    { item: 'Cherry Tomatoes', amount: 10, unit: 'pcs' },
-                    { item: 'Parmesan Cheese', amount: 30, unit: 'g' }
-                ],
-                ingredients_nl: [
-                    { item: 'Pasta (Penne)', amount: 200, unit: 'g' },
-                    { item: 'Basilicum Pesto', amount: 3, unit: 'el' },
-                    { item: 'Slagroom', amount: 50, unit: 'ml' },
-                    { item: 'Cherrytomaatjes', amount: 10, unit: 'stuks' },
-                    { item: 'Parmezaanse Kaas', amount: 30, unit: 'g' }
-                ],
-                steps: [
-                    'Boil salted water in a large pot.',
-                    'Add pasta and cook until al dente.',
-                    'While pasta cooks, halve the cherry tomatoes.',
-                    'Drain pasta, reserving 1/4 cup of pasta water.',
-                    'Mix pasta with pesto, cream, and a splash of pasta water over low heat.',
-                    'Toss in tomatoes and serve with grated parmesan.'
-                ],
-                steps_nl: [
-                    'Breng gezouten water aan de kook in een grote pan.',
-                    'Voeg pasta toe en kook tot al dente.',
-                    'Halveer ondertussen de cherrytomaatjes.',
-                    'Giet de pasta af, bewaar een beetje kookvocht.',
-                    'Meng de pasta met pesto, room en een scheutje kookvocht op laag vuur.',
-                    'Voeg de tomaten toe en serveer met geraspte parmezaan.'
-                ]
-            },
+
             {
                 id: '2',
                 title: 'Chinese Scallion Oil (The Mother Sauce)',
@@ -597,56 +559,7 @@ const app = {
                     'Bak goudbruin en knapperig in hete olie.'
                 ]
             },
-            {
-                id: '13',
-                title: 'Nikujaga (Japanese Meat & Potato Stew)',
-                title_nl: 'Nikujaga (Japanse Vlees & Aardappelstoof)',
-                image: '',
-                videoUrl: 'https://www.youtube.com/shorts/AntvsWJ1qAM',
-                prepTime: '55 min',
-                servings: 3,
-                tags: ['Stew', 'Japanese', 'Dinner'],
-                ingredients: [
-                    { item: 'Potato', amount: 300, unit: 'g' },
-                    { item: 'Carrot', amount: 120, unit: 'g' },
-                    { item: 'Onion', amount: 100, unit: 'g' },
-                    { item: 'Beef (thinly sliced)', amount: 200, unit: 'g' },
-                    { item: 'Dashi Stock', amount: 400, unit: 'ml' },
-                    { item: 'Soy Sauce', amount: 40, unit: 'ml' },
-                    { item: 'Mirin', amount: 50, unit: 'ml' },
-                    { item: 'Sake', amount: 50, unit: 'ml' },
-                    { item: 'Sugar', amount: 1, unit: 'tbsp' },
-                    { item: 'Snow Peas (garnish)', amount: 8, unit: 'pcs' }
-                ],
-                ingredients_nl: [
-                    { item: 'Aardappel', amount: 300, unit: 'g' },
-                    { item: 'Wortel', amount: 120, unit: 'g' },
-                    { item: 'Ui', amount: 100, unit: 'g' },
-                    { item: 'Rundvlees (dun gesneden)', amount: 200, unit: 'g' },
-                    { item: 'Dashi Bouillon', amount: 400, unit: 'ml' },
-                    { item: 'Sojasaus', amount: 40, unit: 'ml' },
-                    { item: 'Mirin', amount: 50, unit: 'ml' },
-                    { item: 'Sake', amount: 50, unit: 'ml' },
-                    { item: 'Suiker', amount: 1, unit: 'el' },
-                    { item: 'Peultjes (garnering)', amount: 8, unit: 'stuks' }
-                ],
-                steps: [
-                    'Peel and cut potatoes and carrots into chunks.',
-                    'Sauté meat in oil until browned. Add onions.',
-                    'Add vegetables and dashi stock. Bring to boil.',
-                    'Skim foam, reduce heat, cover and simmer for 10-15 mins.',
-                    'Add seasonings (sugar, mirin, sake, soy sauce). Simmer until reduced.',
-                    'Serve garnished with boiled snow peas.'
-                ],
-                steps_nl: [
-                    'Schil en snijd aardappelen en wortelen in stukken.',
-                    'Bak vlees in olie bruin. Voeg ui toe.',
-                    'Voeg groenten en dashi bouillon toe. Breng aan de kook.',
-                    'Afschuimen, vuur lager, deksel erop en 10-15 min sudderen.',
-                    'Voeg smaakmakers toe (suiker, mirin, sake, sojasaus). Laat inkoken.',
-                    'Serveer gegarneerd met gekookte peultjes.'
-                ]
-            },
+
             {
                 id: '14',
                 title: 'Crispy Pork Belly (Babi Pangang Spek)',
@@ -694,10 +607,10 @@ const app = {
         ];
 
         // CRITICAL FIX: Force clear old data with broken URLs
-        const DATA_VERSION = '6.1'; // FINAL FIX - All Unsplash URLs removed
+        const DATA_VERSION = '6.2'; // FINAL FIX - Removed non-Indo recipes
         const savedVersion = localStorage.getItem('recepto_data_version');
         if (savedVersion !== DATA_VERSION) {
-            console.log('🔄 FORCE RESET v6.1: Clearing localStorage - Final fix!');
+            console.log('🔄 FORCE RESET v6.2: Clearing localStorage - Final fix!');
             localStorage.removeItem('recepto_data');
             localStorage.setItem('recepto_data_version', DATA_VERSION);
         }
