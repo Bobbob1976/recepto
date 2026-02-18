@@ -694,10 +694,10 @@ const app = {
         ];
 
         // CRITICAL FIX: Force clear old data with broken URLs
-        const DATA_VERSION = '6.0'; // FINAL FIX - All Unsplash URLs removed
+        const DATA_VERSION = '6.1'; // FINAL FIX - All Unsplash URLs removed
         const savedVersion = localStorage.getItem('recepto_data_version');
         if (savedVersion !== DATA_VERSION) {
-            console.log('🔄 FORCE RESET v6.0: Clearing localStorage - Final fix!');
+            console.log('🔄 FORCE RESET v6.1: Clearing localStorage - Final fix!');
             localStorage.removeItem('recepto_data');
             localStorage.setItem('recepto_data_version', DATA_VERSION);
         }
